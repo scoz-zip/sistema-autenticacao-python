@@ -1,44 +1,66 @@
-SISTEMA DE AUTENTICAÇÃO SEGURO
+# 🔐 Sistema de Login API
 
-Projeto desenvolvido em Python com MySQL para demonstrar conceitos de autenticação e segurança.
+API REST desenvolvida em Python utilizando Flask, MySQL, JWT e Bcrypt para autenticação segura de usuários.
 
-* FUNCIONALIDADES
+## 🚀 Tecnologias
 
-- Cadastro de usuários
-- Login por e-mail
-- Criptografia de senhas com bcrypt
-- Validação de e-mails duplicados
-- Controle de tentativas de login
-- Bloqueio automático após 3 falhas
-- Reset de tentativas após login bem-sucedido
-- Logs de autenticação
-- Auditoria de eventos (SUCESSO, FALHA e BLOQUEADO)
+* Python
+* Flask
+* MySQL
+* JWT
+* Bcrypt
+* python-dotenv
 
-* TECNOLOGIAS UTILIZADAS
+## 📋 Funcionalidades
 
-- Python
-- MySQL
-- bcrypt
-- mysql-connector-python
+* Cadastro de usuários
+* Login com JWT
+* Rotas protegidas
+* Alteração de senha com Bcrypt
+* Controle de tentativas de login
+* Bloqueio após múltiplas falhas
+* Logs de autenticação
 
-* ESTRUTURA DO PROJETO
+## 📁 Estrutura
 
-- main.py → Interface principal do sistema
-- usuarios.py → Regras de cadastro e login
-- banco.py → Conexão com o banco de dados
-- sql/banco.sql → Script de criação do banco
+```text
+Sistema_Login/
+├── app.py
+├── auth.py
+├── usuarios.py
+├── database.py
+├── .env
+└── requirements.txt
+```
 
-* COMO EXECUTAR
+## 🔒 Segurança
 
-1. Criar o banco de dados utilizando o arquivo sql/banco.sql
-2. Instalar as dependências:
+* Senhas armazenadas com hash Bcrypt
+* Tokens JWT com expiração
+* Variáveis sensíveis em `.env`
+* Decorator para proteção de rotas
 
+## ▶️ Executando o projeto
+
+```bash
 pip install -r requirements.txt
+python app.py
+```
 
-3. Executar o sistema:
+## 📌 Principais Endpoints
 
-python main.py
+| Método | Endpoint       | Descrição          |
+| ------ | -------------- | ------------------ |
+| POST   | /login         | Autenticação       |
+| GET    | /usuarios      | Lista usuários     |
+| GET    | /usuario/<id>  | Busca usuário      |
+| PUT    | /usuario/<id>  | Atualiza usuário   |
+| DELETE | /usuario/<id>  | Remove usuário     |
+| GET    | /me            | Perfil autenticado |
+| PUT    | /alterar_senha | Altera senha       |
 
-* OBJETIVO
+## 👨‍💻 Autor
 
-Projeto criado para estudo de autenticação, banco de dados e fundamentos de Cybersecurity.
+Lucas Scoz Santos
+
+GitHub: https://github.com/scoz-zip
